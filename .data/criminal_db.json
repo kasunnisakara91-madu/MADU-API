@@ -1,0 +1,69 @@
+{
+  "users": [],
+  "admins": [
+    {
+      "id": "eecbb8ce-2210-4678-a48e-5499673687ad",
+      "username": "DCT_ChiefAdmin",
+      "email": "admin@criminal-api.dct",
+      "password": "$2b$10$rNMtPZu7lT51k.LqZtEsf.HRyTcrfL9LmPIcx2qqrOxR0urC421qC",
+      "role": "superadmin",
+      "createdAt": "2026-12-08T08:52:05.935Z"
+    }
+  ],
+  "apiKeys": [],
+  "coinTransactions": [],
+  "apiRequests": [],
+  "settings": {
+    "id": "global_settings",
+    "apiName": "🦋 CRIMINAL-API 🦋",
+    "apiVersion": "v1.4.0",
+    "poweredBy": "DCT TEAM",
+    "maintenanceMode": false,
+    "maintenanceMessage": "🦋 CRIMINAL-API is undergoing scheduled maintenance by DCT TEAM. Back shortly!",
+    "signupEnabled": true,
+    "defaultCoins": 25,
+    "rateLimitPerMinute": 60,
+    "endpoints": [
+      {
+        "endpoint": "/api/search",
+        "name": "Song Search API",
+        "description": "Search songs, tracks, artists, and audio metadata in real-time",
+        "cost": 1,
+        "enabled": true,
+        "method": "GET"
+      },
+      {
+        "endpoint": "/api/song",
+        "name": "Song Details & Stream API",
+        "description": "Get deep song metadata, lyrics, and direct playable audio stream URL",
+        "cost": 1,
+        "enabled": true,
+        "method": "GET"
+      },
+      {
+        "endpoint": "/api/download",
+        "name": "Song Audio Download API",
+        "description": "Generate high-speed direct audio download link (320kbps/256kbps audio format)",
+        "cost": 2,
+        "enabled": true,
+        "method": "GET"
+      },
+      {
+        "endpoint": "/api/ytmp3",
+        "name": "YouTube / Audio MP3 API",
+        "description": "Resolve MP3 audio stream/download (supports Zara API upstream when ZARA_API_KEY is set)",
+        "cost": 2,
+        "enabled": true,
+        "method": "GET"
+      },
+      {
+        "endpoint": "/api/health",
+        "name": "System Health & Metrics API",
+        "description": "Check uptime, status, database health and system version",
+        "cost": 0,
+        "enabled": true,
+        "method": "GET"
+      }
+    ]
+  }
+}
