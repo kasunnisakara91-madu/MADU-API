@@ -6,11 +6,12 @@ import {
   getDownloadInfo,
 } from '../scripts/song_service.ts';
 import {
-  isZaraConfigured,
-  zaraSearch,
-  zaraDownload,
-  zaraYtmp3,
-} from '../scripts/zara_service.ts';
+  isChaminduConfigured,
+  chaminduSearch,
+  chaminduSong,
+  chaminduDownload,
+  chaminduYtmp3,
+} from '../scripts/chamindu_service.ts';
 import { getSettings } from '../db/store.ts';
 
 export const apiRouter = Router();
@@ -33,7 +34,7 @@ apiRouter.get('/health', requireApiKeyAndCoins('/api/health'), async (req: AuthR
       timestamp: new Date().toISOString(),
       nodeVersion: process.version,
       status: 'ONLINE',
-      zaraBridgeConfigured: isZaraConfigured(),
+      chaminduBridgeConfigured: isChaminduConfigured(),
       features: ['real-time song search', 'audio stream metadata', 'high-speed download resolution', 'ytmp3 resolution'],
     },
   });
@@ -41,7 +42,7 @@ apiRouter.get('/health', requireApiKeyAndCoins('/api/health'), async (req: AuthR
 
 /**
  * GET /api/search?q={query}
- * Search songs with Zara upstream (if configured) or real Audius catalog
+ * Search songs with Chamindu upstream (if configured) or real Audius catalog
  */
 apiRouter.get('/search', requireApiKeyAndCoins('/api/search'), async (req: AuthRequest, res: Response) => {
   try {
@@ -55,19 +56,19 @@ apiRouter.get('/search', requireApiKeyAndCoins('/api/search'), async (req: AuthR
       return;
     }
 
-    if (isZaraConfigured()) {
+    if (isChaminduConfigured()) {
       try {
-        const zaraRes = await zaraSearch(query);
+        const chaminduRes = await chaminduSearch(query);
         res.json({
-          ...zaraRes,
+          ...chaminduRes,
           status: true,
           code: 200,
           query,
-          upstream: 'zara.laksidu.site',
+          upstream: 'api.chamindu.site',
         });
         return;
-      } catch (zaraErr: any) {
-        console.warn('[Zara Bridge] /api/search fallback to built-in engine:', zaraErr.message);
+      } catch (chaminduErr: any) {
+        console.warn('[Chamindu Bridge] /api/search fallback to built-in engine:', chaminduErr.message);
       }
     }
 
@@ -105,6 +106,22 @@ apiRouter.get('/song', requireApiKeyAndCoins('/api/song'), async (req: AuthReque
       return;
     }
 
+    if (isChaminduConfigured()) {
+      try {
+        const chaminduRes = await chaminduSong(query);
+        res.json({
+          ...chaminduRes,
+          status: true,
+          code: 200,
+          query,
+          upstream: 'api.chamindu.site',
+        });
+        return;
+      } catch (chaminduErr: any) {
+        console.warn('[Chamindu Bridge] /api/song fallback to built-in engine:', chaminduErr.message);
+      }
+    }
+
     const song = await getSongDetails(query);
 
     res.json({
@@ -138,19 +155,19 @@ apiRouter.get('/download', requireApiKeyAndCoins('/api/download'), async (req: A
       return;
     }
 
-    if (isZaraConfigured()) {
+    if (isChaminduConfigured()) {
       try {
-        const zaraRes = await zaraDownload(query);
+        const chaminduRes = await chaminduDownload(query);
         res.json({
-          ...zaraRes,
+          ...chaminduRes,
           status: true,
           code: 200,
           query,
-          upstream: 'zara.laksidu.site',
+          upstream: 'api.chamindu.site',
         });
         return;
-      } catch (zaraErr: any) {
-        console.warn('[Zara Bridge] /api/download fallback to built-in engine:', zaraErr.message);
+      } catch (chaminduErr: any) {
+        console.warn('[Chamindu Bridge] /api/download fallback to built-in engine:', chaminduErr.message);
       }
     }
 
@@ -173,7 +190,7 @@ apiRouter.get('/download', requireApiKeyAndCoins('/api/download'), async (req: A
 
 /**
  * GET /api/ytmp3?q={query}&url={url}
- * Resolve MP3 audio via Zara upstream (when ZARA_API_KEY is set) or built-in engine
+ * Resolve MP3 audio via Chamindu upstream (when CHAMINDU_API_KEY is set) or built-in engine
  */
 apiRouter.get('/ytmp3', requireApiKeyAndCoins('/api/ytmp3'), async (req: AuthRequest, res: Response) => {
   try {
@@ -187,19 +204,19 @@ apiRouter.get('/ytmp3', requireApiKeyAndCoins('/api/ytmp3'), async (req: AuthReq
       return;
     }
 
-    if (isZaraConfigured()) {
+    if (isChaminduConfigured()) {
       try {
-        const zaraRes = await zaraYtmp3(target);
+        const chaminduRes = await chaminduYtmp3(target);
         res.json({
-          ...zaraRes,
+          ...chaminduRes,
           status: true,
           code: 200,
           query: target,
-          upstream: 'zara.laksidu.site',
+          upstream: 'api.chamindu.site',
         });
         return;
-      } catch (zaraErr: any) {
-        console.warn('[Zara Bridge] /api/ytmp3 fallback to built-in engine:', zaraErr.message);
+      } catch (chaminduErr: any) {
+        console.warn('[Chamindu Bridge] /api/ytmp3 fallback to built-in engine:', chaminduErr.message);
       }
     }
 

@@ -46,7 +46,7 @@ const DEFAULT_ENDPOINTS = [
   {
     endpoint: '/api/ytmp3',
     name: 'YouTube / Audio MP3 API',
-    description: 'Resolve MP3 audio stream/download (supports Zara API upstream when ZARA_API_KEY is set)',
+    description: 'Resolve MP3 audio stream/download (supports api.chamindu.site upstream when CHAMINDU_API_KEY is set)',
     cost: 2,
     enabled: true,
     method: 'GET',

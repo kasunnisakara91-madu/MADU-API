@@ -314,7 +314,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ navigate }) => {
           </div>
 
           <p className="text-sm text-slate-300">
-            Resolves MP3 audio stream/download links. Routes through <code className="text-cyan-300">zara.laksidu.site</code> when <code className="text-purple-300">ZARA_API_KEY</code> is configured, or falls back to the built-in music engine.
+            Resolves MP3 audio stream/download links. Routes through <code className="text-cyan-300">api.chamindu.site</code> when <code className="text-purple-300">CHAMINDU_API_KEY</code> is configured, or falls back to the built-in music engine.
           </p>
 
           <pre className="p-4 rounded-xl bg-black/70 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto">
